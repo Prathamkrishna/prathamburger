@@ -10,7 +10,7 @@ macros:
   fat: 25
 ---
 
-![Homemade chicken recipe](/images/dining-in/dads-chicken-recipe.jpg)
+![Homemade chicken recipe](../../assets/images/dining-in/dads-chicken-recipe.jpg)
 
 ## Ingredients
 - 6 skin-on drumsticks ~650gm of raw chicken weight (portioned as 2 drumsticks per serve)

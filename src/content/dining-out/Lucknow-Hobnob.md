@@ -6,7 +6,7 @@ restaurant: Hobnob
 description: Hobnob - Hazratganj
 ---
 
-![Hobnob, Lucknow](/images/dining-out/lucknow/hobnob/IMG_2351.jpg)
+![Hobnob, Lucknow](../../assets/images/dining-out/lucknow/hobnob/IMG_2351.jpg)
 
 ## Resturant
 Tucked away on the ground floor of Hotel Charan's Plaza in Lucknow, this is a cozy pan-asian spot definetly worth the shot. 
@@ -27,13 +27,13 @@ Tucked away on the ground floor of Hotel Charan's Plaza in Lucknow, this is a co
 
 <div class="slider">
 
-![Hobnob, Lucknow](/images/dining-out/lucknow/hobnob/IMG_2348.jpg)
+![Hobnob, Lucknow](../../assets/images/dining-out/lucknow/hobnob/IMG_2348.jpg)
 
-![Hobnob, Lucknow](/images/dining-out/lucknow/hobnob/IMG_2350.jpg)
+![Hobnob, Lucknow](../../assets/images/dining-out/lucknow/hobnob/IMG_2350.jpg)
 
-![Hobnob, Lucknow](/images/dining-out/lucknow/hobnob/IMG_2360.jpg)
+![Hobnob, Lucknow](../../assets/images/dining-out/lucknow/hobnob/IMG_2360.jpg)
 
-![Hobnob, Lucknow](/images/dining-out/lucknow/hobnob/IMG_2362.jpg)
+![Hobnob, Lucknow](../../assets/images/dining-out/lucknow/hobnob/IMG_2362.jpg)
 
 </div>
 
