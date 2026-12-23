@@ -1,0 +1,21 @@
+---
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="brand" href="/">Prathamburger</a>
+  <nav>
+    <div class="dropdown">
+      <button class:list={['dd-btn', { active: path.startsWith('/dining-out') }]} aria-haspopup="true">Dining Out ▾</button>
+      <div class="dd-menu">
+        <a href="/dining-out/lucknow">Dining out in Lucknow</a>
+        <a href="/dining-out/hyderabad">Dining out in Hyderabad</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class:list={['dd-btn', { active: path.startsWith('/dining-in') }]} aria-haspopup="true">Dining In ▾</button>
+      <div class="dd-menu">
+        <a href="/dining-in">All recipes &amp; macros</a>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,35 @@
+:root { --bg:#fffaf3; --ink:#2b2118; --muted:#7a6a5b; --accent:#c2410c; --line:#eadfce; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+a { color:var(--accent); }
+.site-header { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; border-bottom:1px solid var(--line); }
+.brand { font-size:1.4rem; font-weight:bold; text-decoration:none; color:var(--ink); }
+nav { display:flex; gap:1.5rem; font-family:system-ui,sans-serif; }
+.dropdown { position:relative; }
+.dd-btn { background:none; border:0; font:inherit; cursor:pointer; padding:.5rem 0; color:var(--ink); }
+.dd-btn.active, .dd-btn:hover { color:var(--accent); }
+.dd-menu { display:none; position:absolute; right:0; top:100%; min-width:230px; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px #0001; padding:.4rem; z-index:10; }
+.dd-menu a { display:block; padding:.55rem .8rem; text-decoration:none; color:var(--ink); border-radius:6px; }
+.dd-menu a:hover { background:var(--bg); color:var(--accent); }
+.dropdown:hover .dd-menu, .dropdown:focus-within .dd-menu { display:block; }
+main { max-width:760px; margin:2rem auto; padding:0 1.25rem; min-height:60vh; }
+footer { text-align:center; color:var(--muted); padding:2rem; font-size:.9rem; }
+h1 { font-size:2.2rem; line-height:1.2; }
+.cards { display:grid; gap:1rem; }
+.card { display:block; padding:1.1rem 1.3rem; background:#fff; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:var(--ink); }
+.card:hover { border-color:var(--accent); }
+.card h3 { margin:.2rem 0; }
+.card time, .meta { color:var(--muted); font-size:.85rem; font-family:system-ui,sans-serif; margin:0; }
+.macros { display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; margin:1.5rem 0; font-family:system-ui,sans-serif; }
+.macros div { background:#fff; border:1px solid var(--line); border-radius:8px; text-align:center; padding:.7rem .3rem; }
+.macros strong { display:block; font-size:1.3rem; color:var(--accent); }
+.macros span { font-size:.75rem; color:var(--muted); text-transform:uppercase; }
+.muted { color:var(--muted); }
+main img{
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+}
+@media (max-width:520px){ .site-header{padding:1rem} .macros{grid-template-columns:repeat(2,1fr)} }

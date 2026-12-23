@@ -1,0 +1,9 @@
+---
+const { href, title, date, meta, description } = Astro.props;
+---
+<a class="card" href={href}>
+  <time>{date.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}</time>
+  <h3>{title}</h3>
+  {meta && <p class="meta">{meta}</p>}
+  {description && <p>{description}</p>}
+</a>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('dining-in')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Dining In">
+  <h1>Dining in: what I cook</h1>
+  <p class="muted">Home-cooked meals with calories and macros.</p>
+  <div class="cards">
+    {posts.map((p) => <PostCard href={`/dining-in/${p.id}`} title={p.data.title} date={p.data.date} description={p.data.description} meta={`${p.data.macros.calories} kcal · P ${p.data.macros.protein}g · C ${p.data.macros.carbs}g · F ${p.data.macros.fat}g`} />)}
+  </div>
+</Base>

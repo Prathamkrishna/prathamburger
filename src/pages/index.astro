@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+const out = (await getCollection('dining-out')).map((p) => ({ href: `/dining-out/${p.data.city}/${p.id}`, ...p.data, meta: `${p.data.restaurant} · ${p.data.city}` }));
+const inn = (await getCollection('dining-in')).map((p) => ({ href: `/dining-in/${p.id}`, ...p.data, meta: `${p.data.macros.calories} kcal · ${p.data.macros.protein}g protein` }));
+const latest = [...out, ...inn].sort((a, b) => +b.date - +a.date).slice(0, 6);
+---
+<Base title="Home">
+  <h1>Pratham's guidebook to your next meal</h1>
+  <h3>About Pratham</h3>
+  <p class="muted">Born and raised in Hyderabad, with roots spanning across Kanpur, Lucknow and the Delhi belt; I've travelled across the country in the car, helping me experience authentic delicacies in villages, towns and the biggest of the cities in it's truest form.</p>
+  <p class="muted">This blogsite is documention of many such journeys for food across the country, and a guidebook to help you find your next good meal.</p>
+  <h2>Latest</h2>
+  <div class="cards">{latest.map((p) => <PostCard {...p} />)}</div>
+</Base>

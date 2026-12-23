@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('dining-out');
+  return posts.map((p) => ({ params: { city: p.data.city, slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <p class="meta"><a href={`/dining-out/${post.data.city}`}>← {post.data.city}</a></p>
+  <h1>{post.data.title}</h1>
+  <p class="meta">{post.data.restaurant}{post.data.rating ? ` · ★ ${post.data.rating}/5` : ''} · {post.data.date.toLocaleDateString('en-IN', { dateStyle: 'long' })}</p>
+  <Content />
+</Base>

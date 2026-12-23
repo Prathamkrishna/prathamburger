@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+export function getStaticPaths() {
+  return [{ params: { city: 'lucknow' }, props: { name: 'Lucknow' } }, { params: { city: 'hyderabad' }, props: { name: 'Hyderabad' } }];
+}
+const { city } = Astro.params;
+const { name } = Astro.props;
+const posts = (await getCollection('dining-out')).filter((p) => p.data.city === city).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title={`Dining out in ${name}`}>
+  <h1>Dining out in {name}</h1>
+  {posts.length === 0 && <p class="muted">No posts yet.</p>}
+  <div class="cards">
+    {posts.map((p) => <PostCard href={`/dining-out/${city}/${p.id}`} title={p.data.title} date={p.data.date} description={p.data.description} meta={`${p.data.restaurant}${p.data.rating ? ' · ★ ' + p.data.rating : ''}`} />)}
+  </div>
+</Base>
